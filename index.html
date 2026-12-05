@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To Layali 💜</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(145deg, #fff5f7, #eee5ff);
+
+  font-family: Arial, sans-serif;
+
+  color: #765a82;
+
+  text-align: center;
+
+  overflow-x: hidden;
+
+}
+
+.card {
+
+  width: 90%;
+
+  max-width: 430px;
+
+  padding: 35px 20px;
+
+  background: rgba(255,255,255,0.75);
+
+  border: 1px solid white;
+
+  border-radius: 30px;
+
+  box-shadow: 0 10px 40px #bba6d633;
+
+}
+
+h1 {
+
+  font-size: 30px;
+
+  margin-bottom: 8px;
+
+}
+
+.subtitle {
+
+  color: #a38bac;
+
+  font-size: 15px;
+
+}
+
+.bouquet {
+
+  margin: 35px 0;
+
+  position: relative;
+
+  min-height: 180px;
+
+}
+
+.flower {
+
+  display: inline-block;
+
+  font-size: 65px;
+
+  animation: bloom 2s ease-in-out infinite alternate;
+
+  filter: drop-shadow(0 5px 5px #d9b8dd);
+
+}
+
+.flower:nth-child(2) {
+
+  animation-delay: .4s;
+
+  font-size: 80px;
+
+}
+
+.flower:nth-child(3) {
+
+  animation-delay: .8s;
+
+}
+
+@keyframes bloom {
+
+  from { transform: scale(.85) rotate(-8deg); }
+
+  to { transform: scale(1.1) rotate(8deg); }
+
+}
+
+button {
+
+  border: none;
+
+  padding: 15px 30px;
+
+  border-radius: 30px;
+
+  background: #c5a5dc;
+
+  color: white;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px #bda0d755;
+
+}
+
+button:active {
+
+  transform: scale(.96);
+
+}
+
+#message {
+
+  display: none;
+
+  margin-top: 25px;
+
+  line-height: 2;
+
+  font-size: 17px;
+
+  animation: appear 1s ease;
+
+}
+
+@keyframes appear {
+
+  from { opacity: 0; transform: translateY(15px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.heart {
+
+  position: fixed;
+
+  bottom: -30px;
+
+  animation: float 5s linear forwards;
+
+  pointer-events: none;
+
+}
+
+@keyframes float {
+
+  to {
+
+    transform: translateY(-110vh) rotate(360deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>For Layali 💜</h1>
+
+  <p class="subtitle">A little bouquet, made just for you</p>
+
+  <div class="bouquet">
+
+    <span class="flower">🌷</span>
+
+    <span class="flower">🌸</span>
+
+    <span class="flower">🌷</span>
+
+    <br>
+
+    <span class="flower">💐</span>
+
+  </div>
+
+  <button onclick="openGift()">افتحي هديتك 🎀</button>
+
+  <div id="message">
+
+    <h2>إلى ليلو، 💗</h2>
+
+    حبيت أهديك باقة ورد مختلفة،
+
+    لأنك تستاهلين الأشياء الحلوة كلها.
+
+    <br>
+
+    وجودك بحياتي من أجمل الأشياء،
+
+    وأتمنى تبقين دايم مبسوطة.
+
+    <br>
+
+    أحبك يا أحلى ليالي 🌷
+
+    <br>
+
+    <strong>With love, Joud ♡</strong>
+
+  </div>
+
+</div>
+
+<script>
+
+function openGift() {
+
+  document.getElementById("message").style.display = "block";
+
+  for (let i = 0; i < 25; i++) {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["💗","🌸","💜","✨"][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
